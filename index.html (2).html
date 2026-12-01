@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Độ Nhạy Free Fire</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxODAiIGhlaWdodD0iMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjM2IiBmaWxsPSIjMTUxODFDIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGNkIzNSIgc3Ryb2tlLXdpZHRoPSIxMSIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iOTAiIHI9IjMwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkI2MjciIHN0cm9rZS13aWR0aD0iMTEiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSI5IiBmaWxsPSIjRkY2QjM1Ii8+PC9zdmc+Cg==">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Độ Nhạy FF">
+<meta name="theme-color" content="#15181C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15181C; --panel:#1C2126; --panel2:#23282F; --line:#2E343C;
+  --ink:#ECE9E2; --muted:#8B939C; --fire:#FF6B35; --gold:#FFB627;
+  color-scheme: dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;}
+html{scroll-padding-top:env(safe-area-inset-top,0px); height:100%;}
+body{
+  margin:0; min-height:100%; background:var(--bg) center/cover no-repeat fixed; color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  display:flex; justify-content:center; padding:32px 16px 60px;
+  position:relative;
+}
+body::before{
+  content:""; position:fixed; inset:0; background:rgba(21,24,28,.6); z-index:0; pointer-events:none;
+}
+.wrap{width:100%; max-width:560px; position:relative; z-index:1;}
+.gate{
+  position:fixed; inset:0; z-index:50; background:rgba(12,14,17,.92);
+  display:flex; align-items:center; justify-content:center; padding:20px;
+}
+.gate-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:16px;
+  padding:28px 24px; max-width:380px; width:100%; text-align:center;
+}
+.gate-card h2{font-family:'Barlow Condensed',sans-serif; font-size:24px; margin:0 0 8px;}
+.gate-card p{color:var(--muted); font-size:13.5px; line-height:1.5; margin:0 0 18px;}
+.gate-card input{text-align:center; letter-spacing:3px; font-weight:700; margin-bottom:10px;}
+.gate-err{color:var(--fire); font-size:13px; min-height:18px; margin-top:4px;}
+h1{
+  font-family:'Barlow Condensed',sans-serif; font-weight:700;
+  font-size:clamp(28px,6vw,38px); margin:0 0 4px; letter-spacing:.3px;
+}
+.sub{color:var(--muted); margin:0 0 24px; font-size:14.5px;}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px;}
+label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px;}
+input[type=text], select{
+  width:100%; padding:11px 12px; border-radius:9px; border:1px solid var(--line);
+  background:var(--panel2); color:var(--ink); font-size:15px; outline:none;
+}
+input[type=text]:focus, select:focus{border-color:var(--fire);}
+.row{display:flex; gap:10px; margin-bottom:12px;}
+.row > div{flex:1;}
+.list{max-height:0; overflow:hidden; transition:max-height .25s ease;}
+.list.open{max-height:220px; overflow-y:auto;}
+.list div{padding:10px 12px; border-bottom:1px solid var(--line); cursor:pointer; font-size:14.5px;}
+.list div:hover{background:var(--panel2); color:var(--gold);}
+.sens-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;}
+.sens-item{background:var(--panel2); border-radius:9px; padding:10px 12px; border:1px solid var(--line);}
+.sens-item .k{font-size:12px; color:var(--muted); margin-bottom:4px;}
+.sens-item .v{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:21px; color:var(--gold);}
+.sens-item input{background:transparent; border:none; padding:0; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:21px; color:var(--gold); width:60px;}
+button{
+  font-family:'Inter',sans-serif; font-weight:600; font-size:14.5px; cursor:pointer;
+  border:none; border-radius:9px; padding:11px 16px;
+}
+.btn-main{background:var(--fire); color:#15181C; width:100%; margin-top:14px;}
+.btn-main:active{opacity:.85;}
+.btn-ghost{background:transparent; color:var(--muted); border:1px solid var(--line);}
+.saved-item{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:12px 14px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--panel2);
+}
+.saved-item .name{font-weight:600; font-size:14.5px;}
+.saved-item .meta{color:var(--muted); font-size:12.5px; margin-top:2px;}
+.saved-item button{background:none; color:var(--muted); font-size:13px; padding:6px 8px;}
+.saved-item button:hover{color:var(--fire);}
+.empty{color:var(--muted); font-size:14px; text-align:center; padding:12px 0;}
+.badge{display:inline-block; font-size:11.5px; color:var(--gold); background:rgba(255,182,39,.1); padding:2px 8px; border-radius:20px; margin-left:8px;}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <h2>🔒 Nhập Key để vào app</h2>
+    <p>Key thay đổi mỗi ngày. Nhấn “Lấy Key”, hoàn thành các bước theo hướng dẫn, bạn sẽ thấy key ở trang đích — dán lại vào ô bên dưới.</p>
+    <button class="btn-main" id="getKeyBtn" style="margin:0 0 14px">🔗 Lấy Key hôm nay</button>
+    <input type="text" id="keyInput" placeholder="Nhập key" maxlength="6">
+    <button class="btn-main" id="unlockBtn">Vào App</button>
+    <div class="gate-err" id="gateErr"></div>
+  </div>
+</div>
+<div class="wrap">
+  <h1>🎯 Độ Nhạy Free Fire</h1>
+  <p class="sub">Chọn máy để xem độ nhạy gợi ý, chỉnh lại theo ý bạn rồi lưu — lần sau mở lại vẫn còn.</p>
+
+  <div class="card" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+    <button class="btn-ghost" id="bgBtn">🖼️ Đổi hình nền</button>
+    <button class="btn-ghost" id="bgResetBtn">Khôi phục mặc định</button>
+    <input type="file" id="bgInput" accept="image/*" style="display:none">
+  </div>
+
+  <div class="card">
+    <label for="search">Tìm hoặc chọn dòng máy</label>
+    <input type="text" id="search" placeholder="VD: iPhone 13, Samsung A52...">
+    <div class="list" id="list"></div>
+  </div>
+
+  <div class="card" id="sensCard" style="display:none">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong id="deviceName" style="font-family:'Barlow Condensed'; font-size:20px;"></strong>
+      <span class="badge" id="sourceBadge"></span>
+    </div>
+    <div class="sens-grid" id="sensGrid"></div>
+    <label style="margin-top:14px">Tên máy để lưu (có thể sửa lại)</label>
+    <input type="text" id="saveName">
+    <button class="btn-main" id="saveBtn">Lưu vào danh sách của tôi</button>
+  </div>
+
+  <div class="card">
+    <label style="margin-bottom:10px">Máy đã lưu</label>
+    <div id="savedList"><p class="empty">Chưa có máy nào được lưu.</p></div>
+  </div>
+</div>
+
+<script>
+const FIELDS = [
+  {k:'general', label:'Tổng quát'},
+  {k:'redDot', label:'Ngắm Red Dot'},
+  {k:'x2', label:'Ống ngắm 2x'},
+  {k:'x4', label:'Ống ngắm 4x'},
+  {k:'sniper', label:'Snipe (ngắm bắn tỉa)'},
+  {k:'freeLook', label:'Nhìn tự do'},
+];
+
+const PRESETS = [
+  {name:'iPhone 18 Pro Max', general:142, redDot:152, x2:126, x4:111, sniper:101, freeLook:178},
+  {name:'iPhone 18 Pro', general:140, redDot:150, x2:124, x4:109, sniper:99, freeLook:176},
+  {name:'iPhone 17 Pro Max', general:137, redDot:147, x2:122, x4:107, sniper:97, freeLook:172},
+  {name:'iPhone 17 Pro', general:135, redDot:145, x2:120, x4:105, sniper:95, freeLook:170},
+  {name:'iPhone Air', general:131, redDot:141, x2:116, x4:101, sniper:91, freeLook:166},
+  {name:'iPhone 17', general:129, redDot:139, x2:114, x4:99, sniper:89, freeLook:164},
+  {name:'iPhone 17e', general:122, redDot:130, x2:106, x4:91, sniper:81, freeLook:152},
+  {name:'iPhone 16 Pro Max', general:138, redDot:148, x2:123, x4:108, sniper:98, freeLook:173},
+  {name:'iPhone 16 Pro', general:136, redDot:146, x2:121, x4:106, sniper:96, freeLook:171},
+  {name:'iPhone 16 Plus', general:134, redDot:144, x2:119, x4:104, sniper:94, freeLook:169},
+  {name:'iPhone 16', general:133, redDot:143, x2:118, x4:103, sniper:93, freeLook:168},
+  {name:'iPhone 15 Pro Max', general:135, redDot:145, x2:120, x4:105, sniper:95, freeLook:170},
+  {name:'iPhone 15 Pro', general:132, redDot:142, x2:118, x4:103, sniper:93, freeLook:168},
+  {name:'iPhone 15 Plus', general:130, redDot:140, x2:115, x4:100, sniper:90, freeLook:165},
+  {name:'iPhone 15', general:128, redDot:138, x2:113, x4:98, sniper:88, freeLook:163},
+  {name:'iPhone 14 Pro Max', general:134, redDot:144, x2:119, x4:104, sniper:94, freeLook:169},
+  {name:'iPhone 14 Pro', general:131, redDot:141, x2:117, x4:102, sniper:92, freeLook:167},
+  {name:'iPhone 14 Plus', general:129, redDot:139, x2:114, x4:99, sniper:89, freeLook:164},
+  {name:'iPhone 14', general:127, redDot:137, x2:112, x4:97, sniper:87, freeLook:162},
+  {name:'iPhone SE (2022)', general:119, redDot:127, x2:101, x4:89, sniper:79, freeLook:149},
+  {name:'iPhone 13 Pro Max', general:130, redDot:140, x2:115, x4:100, sniper:90, freeLook:165},
+  {name:'iPhone 13 Pro', general:128, redDot:138, x2:113, x4:98, sniper:88, freeLook:163},
+  {name:'iPhone 13', general:126, redDot:136, x2:111, x4:96, sniper:86, freeLook:160},
+  {name:'iPhone 13 Mini', general:124, redDot:134, x2:109, x4:94, sniper:84, freeLook:158},
+  {name:'iPhone 12 Pro Max', general:127, redDot:137, x2:112, x4:97, sniper:87, freeLook:161},
+  {name:'iPhone 12 Pro', general:126, redDot:136, x2:111, x4:96, sniper:86, freeLook:160},
+  {name:'iPhone 12', general:125, redDot:135, x2:110, x4:95, sniper:85, freeLook:158},
+  {name:'iPhone 12 Mini', general:123, redDot:133, x2:108, x4:93, sniper:83, freeLook:156},
+  {name:'iPhone SE (2020)', general:118, redDot:126, x2:100, x4:88, sniper:78, freeLook:148},
+  {name:'iPhone 11 Pro Max', general:126, redDot:136, x2:111, x4:95, sniper:85, freeLook:159},
+  {name:'iPhone 11 Pro', general:125, redDot:135, x2:109, x4:94, sniper:84, freeLook:157},
+  {name:'iPhone 11', general:124, redDot:134, x2:108, x4:93, sniper:83, freeLook:155},
+  {name:'iPhone XS Max', general:116, redDot:124, x2:105, x4:90, sniper:78, freeLook:147},
+  {name:'iPhone XS', general:115, redDot:123, x2:104, x4:89, sniper:77, freeLook:146},
+  {name:'iPhone XR', general:112, redDot:120, x2:101, x4:87, sniper:75, freeLook:143},
+  {name:'iPhone X', general:113, redDot:121, x2:102, x4:88, sniper:76, freeLook:144},
+  {name:'iPhone 8 Plus', general:110, redDot:118, x2:100, x4:86, sniper:74, freeLook:141},
+  {name:'iPhone 8', general:109, redDot:117, x2:99, x4:85, sniper:73, freeLook:140},
+  {name:'iPhone 7 Plus', general:107, redDot:115, x2:98, x4:84, sniper:72, freeLook:138},
+  {name:'iPhone 7', general:106, redDot:114, x2:97, x4:83, sniper:71, freeLook:137},
+  {name:'iPhone SE (2016)', general:102, redDot:110, x2:93, x4:79, sniper:67, freeLook:132},
+  {name:'iPhone 6s Plus', general:104, redDot:112, x2:95, x4:81, sniper:69, freeLook:134},
+  {name:'iPhone 6s', general:103, redDot:111, x2:94, x4:80, sniper:68, freeLook:133},
+  {name:'iPhone 6 Plus', general:101, redDot:109, x2:93, x4:79, sniper:67, freeLook:131},
+  {name:'iPhone 6', general:100, redDot:108, x2:92, x4:78, sniper:66, freeLook:130},
+  {name:'Android (chung)', general:120, redDot:128, x2:104, x4:88, sniper:76, freeLook:150},
+];
+
+const el = id => document.getElementById(id);
+const searchInput = el('search'), listBox = el('list');
+let currentValues = null;
+
+// --- Hình nền tuỳ chỉnh (lưu riêng trên máy này) ---
+(function(){
+  let saved = null;
+  try{ saved = localStorage.getItem('ff_bg'); }catch{}
+  if(saved) document.body.style.backgroundImage = `url(${saved})`;
+})();
+el('bgBtn').addEventListener('click', ()=> el('bgInput').click());
+el('bgInput').addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{ localStorage.setItem('ff_bg', reader.result); }catch{}
+    document.body.style.backgroundImage = `url(${reader.result})`;
+  };
+  reader.readAsDataURL(file);
+});
+el('bgResetBtn').addEventListener('click', ()=>{
+  try{ localStorage.removeItem('ff_bg'); }catch{}
+  document.body.style.backgroundImage = '';
+});
+
+// --- Cổng khoá key theo ngày ---
+function todayDateStr(){
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+}
+function todayKey(){
+  const salt = 'FFKEY2026'; // đổi chuỗi này khi muốn thay “mã bí mật”, nhớ sửa giống hệt ở trang hiển thị key
+  const str = todayDateStr() + salt;
+  let h = 0;
+  for(let i=0;i<str.length;i++){ h = (h*31 + str.charCodeAt(i)) >>> 0; }
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let key = '';
+  let n = h;
+  for(let i=0;i<6;i++){ key += chars[n % chars.length]; n = Math.floor(n/chars.length); }
+  return key;
+}
+const PLACEHOLDER_LINK = 'https://gtraffic.io/XQ8_RXm';
+el('getKeyBtn').addEventListener('click', ()=> window.open(PLACEHOLDER_LINK, '_blank'));
+function tryUnlock(){
+  const input = el('keyInput').value.trim().toUpperCase();
+  if(input === todayKey()){
+    try{ localStorage.setItem('ff_unlock_date', todayDateStr()); }catch{}
+    el('gate').style.display = 'none';
+  } else {
+    el('gateErr').textContent = 'Key không đúng hoặc đã hết hạn, thử lấy key mới.';
+  }
+}
+el('unlockBtn').addEventListener('click', tryUnlock);
+el('keyInput').addEventListener('keydown', e=>{ if(e.key==='Enter') tryUnlock(); });
+(function(){
+  let saved = null;
+  try{ saved = localStorage.getItem('ff_unlock_date'); }catch{}
+  if(saved === todayDateStr()) el('gate').style.display = 'none';
+})();
+
+function renderList(filter=''){
+  const f = filter.trim().toLowerCase();
+  const matches = PRESETS.filter(p => p.name.toLowerCase().includes(f));
+  listBox.innerHTML = matches.length
+    ? matches.map((p,i)=>`<div data-i="${PRESETS.indexOf(p)}">${p.name}</div>`).join('')
+    : `<div style="color:var(--muted); cursor:default">Không tìm thấy — bạn có thể tự nhập thông số bên dưới.</div>`;
+}
+renderList();
+
+searchInput.addEventListener('focus', ()=>listBox.classList.add('open'));
+searchInput.addEventListener('input', e=>renderList(e.target.value));
+listBox.addEventListener('click', e=>{
+  const row = e.target.closest('div[data-i]');
+  if(!row) return;
+  const preset = PRESETS[row.dataset.i];
+  searchInput.value = preset.name;
+  listBox.classList.remove('open');
+  showSens(preset, 'Gợi ý');
+});
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.card') || e.target.id==='search') return;
+  if(e.target.id !== 'search') listBox.classList.remove('open');
+});
+
+function showSens(data, badge){
+  currentValues = {...data};
+  el('sensCard').style.display = 'block';
+  el('deviceName').textContent = data.name;
+  el('sourceBadge').textContent = badge;
+  el('saveName').value = data.name;
+  el('sensGrid').innerHTML = FIELDS.map(f=>`
+    <div class="sens-item">
+      <div class="k">${f.label}</div>
+      <input type="number" min="100" max="200" value="${data[f.k]}" data-k="${f.k}" class="v">
+    </div>`).join('');
+  el('sensGrid').querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('input', ()=> currentValues[inp.dataset.k] = Number(inp.value));
+  });
+}
+
+// --- Lưu & đọc máy cá nhân (localStorage, riêng tư trên máy này) ---
+function loadSaved(){
+  try{ return JSON.parse(localStorage.getItem('ff_devices') || '[]'); }
+  catch{ return []; }
+}
+function writeSaved(list){
+  try{ localStorage.setItem('ff_devices', JSON.stringify(list)); }catch{}
+}
+function renderSaved(){
+  const list = loadSaved();
+  const box = el('savedList');
+  if(!list.length){ box.innerHTML = '<p class="empty">Chưa có máy nào được lưu.</p>'; return; }
+  box.innerHTML = list.map((d,i)=>`
+    <div class="saved-item">
+      <div>
+        <div class="name">${d.name}</div>
+        <div class="meta">TQ ${d.general} · RD ${d.redDot} · 2x ${d.x2} · 4x ${d.x4} · Snipe ${d.sniper} · Tự do ${d.freeLook}</div>
+      </div>
+      <button data-i="${i}">Xoá</button>
+    </div>`).join('');
+  box.querySelectorAll('button[data-i]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const list = loadSaved();
+      list.splice(Number(b.dataset.i),1);
+      writeSaved(list); renderSaved();
+    });
+  });
+}
+renderSaved();
+
+el('saveBtn').addEventListener('click', ()=>{
+  const name = el('saveName').value.trim();
+  if(!name || !currentValues) return;
+  const list = loadSaved();
+  const entry = {name, ...currentValues};
+  const existing = list.findIndex(d=>d.name.toLowerCase()===name.toLowerCase());
+  if(existing>=0) list[existing] = entry; else list.push(entry);
+  writeSaved(list); renderSaved();
+  el('saveBtn').textContent = 'Đã lưu ✓';
+  setTimeout(()=> el('saveBtn').textContent='Lưu vào danh sách của tôi', 1200);
+});
+
+// Cho phép nhập tay tên máy chưa có trong danh sách
+searchInput.addEventListener('keydown', e=>{
+  if(e.key==='Enter'){
+    const name = searchInput.value.trim();
+    if(!name) return;
+    const found = PRESETS.find(p=>p.name.toLowerCase()===name.toLowerCase());
+    listBox.classList.remove('open');
+    showSens(found || {name, general:120, redDot:128, x2:104, x4:88, sniper:76, freeLook:150}, found?'Gợi ý':'Tự nhập');
+  }
+});
+</script>
+</body>
+</html>
